@@ -114,7 +114,7 @@
             <input type="hidden" name="Id" value="0" />
             <input name="Name" class="form-control" placeholder="Yetenek" required />
             <input name="Category" class="form-control" placeholder="Kategori" required />
-            <input name="Level" type="number" min="0" max="100" class="form-control" placeholder="Seviye" value="80" />
+            <input name="Level" type="number" min="0" max="100" class="form-control" placeholder="Puan (isteğe bağlı)" aria-label="Puan (isteğe bağlı)" />
             <input name="DisplayOrder" type="number" class="form-control" placeholder="Sıra" value="1" />
             <button class="btn btn-success" type="submit">Yeni Yetenek Ekle</button>
         </form>
@@ -125,7 +125,7 @@
                 <input type="hidden" name="Id" value="@skill.Id" />
                 <input name="Name" class="form-control" value="@skill.Name" required />
                 <input name="Category" class="form-control" value="@skill.Category" required />
-                <input name="Level" type="number" min="0" max="100" class="form-control" value="@skill.Level" />
+                <input name="Level" type="number" min="0" max="100" class="form-control" placeholder="Puan (isteğe bağlı)" aria-label="@skill.Name puanı (isteğe bağlı)" value="@skill.Level" />
                 <input name="DisplayOrder" type="number" class="form-control" value="@skill.DisplayOrder" />
                 <button class="btn btn-primary" type="submit">Kaydet</button>
                 <button type="submit" class="btn btn-danger" formaction="@Url.Action("DeleteSkill", "Admin", new { id = skill.Id })" formmethod="post" formnovalidate>Sil</button>

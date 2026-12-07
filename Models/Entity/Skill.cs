@@ -13,7 +13,7 @@ public sealed class Skill
     public string Category { get; set; } = string.Empty;
 
     [Range(0, 100)]
-    public int Level { get; set; } = 80;
+    public int? Level { get; set; }
 
     public int DisplayOrder { get; set; }
 }

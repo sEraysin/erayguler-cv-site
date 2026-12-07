@@ -37,7 +37,10 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item"><a class="nav-link" href="#about">Hakkımda</a></li>
                     <li class="nav-item"><a class="nav-link" href="#experience">Deneyim</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Yetenekler</a></li>
+                    @if (Model.Skills.Count > 0)
+                    {
+                        <li class="nav-item"><a class="nav-link" href="#skills">Yetenekler</a></li>
+                    }
                     <li class="nav-item"><a class="nav-link" href="#projects">Projeler</a></li>
                     <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">İletişim</a></li>
@@ -91,16 +94,19 @@
             </div>
         </section>
 
-        <section class="quick-stack" aria-label="Öne çıkan teknolojiler">
-            <div class="container">
-                <div class="stack-strip">
-                    @foreach (var skill in Model.Skills.Take(8))
-                    {
-                        <span>@skill.Name</span>
-                    }
+        @if (Model.Skills.Count > 0)
+        {
+            <section class="quick-stack" aria-label="Öne çıkan teknolojiler">
+                <div class="container">
+                    <div class="stack-strip">
+                        @foreach (var skill in Model.Skills.Take(8))
+                        {
+                            <span>@skill.Name</span>
+                        }
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        }
 
         <section class="portfolio-section" id="experience">
             <div class="container">
@@ -146,35 +152,44 @@
             </div>
         </section>
 
-        <section class="portfolio-section section-dark" id="skills">
-            <div class="container">
-                <div class="section-heading light">
-                    <span>02 / Teknik altyapı</span>
-                    <h2>Üretirken kullandığım araçlar</h2>
-                    <p>Backend geliştirmeden veritabanı tasarımına kadar kullandığım teknoloji ve yetkinlikler.</p>
-                </div>
-                <div class="skills-grid">
-                    @foreach (var skillGroup in groupedSkills)
-                    {
-                        <article class="skill-panel">
-                            <h3>@skillGroup.Key</h3>
-                            @foreach (var skill in skillGroup)
-                            {
-                                <div class="skill-row">
-                                    <div>
-                                        <strong>@skill.Name</strong>
-                                        <span>@skill.Level%</span>
+        @if (Model.Skills.Count > 0)
+        {
+            <section class="portfolio-section section-dark" id="skills">
+                <div class="container">
+                    <div class="section-heading light">
+                        <span>02 / Teknik altyapı</span>
+                        <h2>Üretirken kullandığım araçlar</h2>
+                        <p>Backend geliştirmeden veritabanı tasarımına kadar kullandığım teknoloji ve yetkinlikler.</p>
+                    </div>
+                    <div class="skills-grid">
+                        @foreach (var skillGroup in groupedSkills)
+                        {
+                            <article class="skill-panel">
+                                <h3>@skillGroup.Key</h3>
+                                @foreach (var skill in skillGroup)
+                                {
+                                    <div class="skill-row">
+                                        <div>
+                                            <strong>@skill.Name</strong>
+                                            @if (skill.Level is int level)
+                                            {
+                                                <span>@(level)%</span>
+                                            }
+                                        </div>
+                                        @if (skill.Level is int meterLevel)
+                                        {
+                                            <div class="skill-meter" aria-label="@skill.Name seviyesi yüzde @meterLevel">
+                                                <span style="width:@(meterLevel)%"></span>
+                                            </div>
+                                        }
                                     </div>
-                                    <div class="skill-meter" aria-label="@skill.Name seviyesi yüzde @skill.Level">
-                                        <span style="width:@skill.Level%"></span>
-                                    </div>
-                                </div>
-                            }
-                        </article>
-                    }
+                                }
+                            </article>
+                        }
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        }
 
         <section class="portfolio-section" id="projects">
             <div class="container">

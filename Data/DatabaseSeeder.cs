@@ -149,21 +149,6 @@ public static class DatabaseSeeder
             });
         }
 
-        if (!await context.Skills.AnyAsync())
-        {
-            context.Skills.AddRange(
-                Skill("C#", "Core Backend", 92, 1),
-                Skill("OOP, LINQ ve SOLID", "Core Backend", 88, 2),
-                Skill("ASP.NET Core MVC", "Web & API Frameworks", 90, 3),
-                Skill("ASP.NET Core Web API", "Web & API Frameworks", 84, 4),
-                Skill("EF Core Code-First / DB-First", "Veritabanı & ORM", 88, 5),
-                Skill("MSSQL Server ve MySQL", "Veritabanı & ORM", 86, 6),
-                Skill("ASP.NET Core Identity", "Güvenlik & Yetki", 84, 7),
-                Skill("HTML5, CSS3, JavaScript", "Ön Yüz Entegrasyonu", 78, 8),
-                Skill("Bootstrap ve AdminLTE", "Ön Yüz Entegrasyonu", 82, 9),
-                Skill("ViewModels ve Validation", "Ön Yüz Entegrasyonu", 86, 10));
-        }
-
         if (!await context.Certificates.AnyAsync())
         {
             context.Certificates.AddRange(
@@ -209,14 +194,6 @@ public static class DatabaseSeeder
         var changes = await context.SaveChangesAsync();
         logger.LogInformation("Seed işlemi tamamlandı. {ChangeCount} kayıt değişikliği işlendi.", changes);
     }
-
-    private static Skill Skill(string name, string category, int level, int order) => new()
-    {
-        Name = name,
-        Category = category,
-        Level = level,
-        DisplayOrder = order
-    };
 
     private static Certificate Certificate(string name, string issuer, int order) => new()
     {
